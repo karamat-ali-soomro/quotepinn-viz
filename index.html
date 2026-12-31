@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QuotePINN-Viz</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.32.0/plotly.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Fast Local Volatility Recalibration for Quote-Driven Markets</h1>
+        <nav id="regimes" aria-label="Data regime"></nav>
+    </header>
+    <main>
+        <p id="info">Loading data…</p>
+
+        <section>
+            <div class="head">
+                <h2>Market data</h2>
+                <select id="metric" aria-label="Data shown">
+        <option value="call">Call price</option><option value="put">Put price</option>
+        <option value="callS">Call spread</option><option value="putS">Put spread</option>
+      </select></div>
+            <label>Strike <b id="kv"></b><input id="k" type="range" min="0" value="20"></label>
+            <div class="grid">
+                <div id="data3d" class="plot"></div>
+                <div id="dataSlice" class="plot"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="head">
+                <h2>Volatility prediction</h2>
+                <div><select id="model" aria-label="Method"></select>
+                    <select id="view" aria-label="Surface type"><option value="vol">Volatility</option><option value="err">Error</option></select></div>
+            </div>
+            <label>Time <b id="tv"></b><input id="t" type="range" min="0" value="5"></label>
+            <div class="grid">
+                <div id="vol3d" class="plot"></div>
+                <div id="smile" class="plot"></div>
+            </div>
+            <h3>Call price minus mid</h3>
+            <div id="fit" class="plot short"></div>
+        </section>
+
+        <section>
+            <h2>Results</h2>
+            <div class="table">
+                <table id="table"></table>
+            </div>
+            <div class="grid three">
+                <div>
+                    <h3>Update time (ms)</h3>
+                    <div id="speed" class="plot"></div>
+                </div>
+                <h3>Pickoff loss vs. spot shock</h3>
+                <div id="loss" class="plot"></div>
+            </div>
+            <div>
+                <h3>Delta error by quote lag</h3>
+                <div id="lag" class="plot"></div>
+            </div>
+            </div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+
+</html>
